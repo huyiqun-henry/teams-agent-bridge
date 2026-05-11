@@ -1,0 +1,21 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "teams-agent-bridge"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "playwright>=1.40.0",
+    "requests>=2.31.0",
+]
+
+[project.scripts]
+teams-cli = "teams.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/teams"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
